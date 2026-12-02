@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pan de masa madre · Cabudare | Alleria</title>
+<meta name="description" content="Masa madre con más de 24 horas de fermentación, horneada en Cabudare. Combos semanales que se rebanan y se congelan, retiro en planta y envío gratis en compras agrupadas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pan de masa madre · Cabudare | Alleria">
+<meta property="og:description" content="Combos desde $6,50. Masa madre de +24 h, sin acidez, menos gluten y menos azúcar. Retiro en la panificadora de Cabudare o envío gratis en compras agrupadas.">
+<meta property="og:image" content="https://alleria-website.vercel.app/assets/anaquel/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://alleria-website.vercel.app/cabudare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3B2416">
+<link rel="preload" href="/assets/anaquel/fonts/gochi-hand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Gochi Hand";src:url(/assets/anaquel/fonts/gochi-hand-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(/assets/anaquel/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(/assets/anaquel/fonts/cormorant-garamond-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(/assets/anaquel/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/assets/anaquel/fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/assets/anaquel/fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/assets/anaquel/fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+</style>
+<style>
+/* Página de venta al detal desde la panificadora de Cabudare. Mismo mundo Alleria: celeste, amarillo de precio, coral, tinta café. */
+:root{
+  --crema:#FBF7F0; --blanco:#FFFFFF; --cielo:#8DC3E4; --cielo2:#DCEEF8; --cielo3:#3F86B8;
+  --sol:#FFD45E; --sol2:#FFF1C2; --coral:#F0A585; --coral2:#FBE3D8; --tinta:#3B2416; --tinta2:#6B5242; --linea:#EADFD2;
+  --hand:"Gochi Hand","Comic Sans MS",cursive; --serif:"Cormorant Garamond",Georgia,serif; --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.75,.2,1); color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:72px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font-family:var(--hand);font-weight:400;font-size:clamp(38px,5.6vw,60px);line-height:1}
+p{margin:0}
+.kick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--tinta2)}
+.lede{font-size:clamp(17px,2vw,19px);color:var(--tinta2);max-width:60ch}
+.head{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;max-width:780px}
+.money,.num{font-variant-numeric:lining-nums tabular-nums}
+:focus-visible{outline:3px solid var(--cielo3);outline-offset:3px;border-radius:8px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;gap:10px;align-items:center;justify-content:center;padding:15px 24px;border-radius:999px;font-weight:700;font-size:16px;text-align:center;transition:transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid var(--cielo3);outline-offset:3px}
+.btn.wa{background:#25D366;color:#0B2E17}
+.btn.sol{background:var(--sol);color:var(--tinta);box-shadow:0 10px 24px -12px rgba(160,110,0,.7)}
+.btn.dark{background:var(--tinta);color:var(--crema)}
+.btn.line{border:2px solid currentColor}
+.btn svg{width:20px;height:20px;flex:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* barra */
+.bar{position:sticky;top:0;z-index:30;background:rgba(251,247,240,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.bar .wrap{display:flex;align-items:center;gap:16px;height:58px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;letter-spacing:.32em;font-size:17px;flex:none;text-decoration:none;color:var(--tinta)}
+.logo img{width:30px;height:30px;object-fit:contain}
+.steps{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end;min-width:0}
+.steps::-webkit-scrollbar{display:none}
+.steps a{flex:none;text-decoration:none;font-size:14px;color:var(--tinta2);padding:7px 12px;border-radius:999px}
+.steps a.on{background:var(--sol);color:var(--tinta);font-weight:700}
+.prog{height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cielo),var(--sol),var(--coral))}
+</style>
+<style>
+/* portada */
+.hero{background:var(--tinta);color:var(--crema);padding-block:56px 0;overflow:hidden;position:relative}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(6px) saturate(.9);transform:scale(1.08);opacity:.55;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(59,36,22,.96) 0%,rgba(59,36,22,.86) 45%,rgba(59,36,22,.55) 100%);pointer-events:none}
+.hero>.wrap{position:relative;z-index:1}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;position:relative}
+.hgrid>*{min-width:0}
+.hero .kick{color:var(--cielo)}
+.hero h1{font-family:var(--hand);font-weight:400;font-size:clamp(48px,7.6vw,92px);line-height:.96;margin:16px 0 18px}
+.hero h1 mark{background:none;color:var(--sol)}
+.hero .lede{color:rgba(251,247,240,.82)}
+.prom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0}
+.prom div{border:1px solid rgba(251,247,240,.18);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.04)}
+.prom b{font-family:var(--serif);font-size:42px;line-height:1;color:var(--sol)}
+.prom span{font-size:14px;color:rgba(251,247,240,.78);line-height:1.3}
+.hero .btn.line{color:var(--crema)}
+.stage{position:relative;height:540px}
+.stage .ph{position:absolute;width:260px;border-radius:22px;overflow:hidden;border:6px solid var(--crema);box-shadow:0 30px 50px -18px rgba(0,0,0,.7)}
+.stage .ph img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.stage .p1{left:4%;top:30px;transform:rotate(-6deg);z-index:2}
+.stage .p2{right:4%;top:90px;transform:rotate(5deg);z-index:1}
+.stage .cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--hand);font-size:26px;color:var(--sol);z-index:3}
+.proof{position:relative;border-top:1px solid rgba(251,247,240,.14);margin-top:40px;padding-block:22px;display:flex;align-items:center;gap:14px 30px;flex-wrap:wrap}
+.proof small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,247,240,.6);font-weight:700}
+.proof b{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.04em}
+.proof i{width:6px;height:6px;border-radius:50%;background:var(--coral);display:inline-block}
+
+/* combos */
+.combosec{background:var(--cielo2)}
+.cwrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:24px;align-items:start}
+.cwrap>*{min-width:0}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kcard{background:var(--blanco);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 30px -24px rgba(59,36,22,.7);transition:transform .3s var(--ease)}
+.kcard:hover{transform:translateY(-3px)}
+.kcard .im{position:relative;aspect-ratio:2.25/1;background:#EFE6DA;overflow:hidden}
+.kcard .im img{width:100%;height:100%;object-fit:cover}
+.kcard .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kcard .nm{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.05}
+.kcard .ds{font-size:14px;color:var(--tinta2)}
+.kcard .pr{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:10px}
+.kcard .pr b{font-family:var(--serif);font-size:34px;line-height:1;background:var(--sol);border-radius:999px;padding:2px 14px}
+.kcard .pr small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--tinta2)}
+.stp{display:flex;align-items:center;gap:6px;margin-top:12px}
+.stp button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--tinta);color:var(--crema);display:grid;place-items:center;font-size:20px;font-weight:700;flex:none}
+.stp button:focus-visible{outline:3px solid var(--cielo3)}
+.stp output{flex:1;text-align:center;font-weight:700;font-size:17px}
+.esp{display:grid;place-items:center;height:100%;background:repeating-linear-gradient(-45deg,var(--sol2) 0 14px,var(--sol) 14px 28px)}
+.esp i{font-family:var(--hand);font-style:normal;font-size:26px;background:var(--blanco);padding:4px 16px;border-radius:999px;text-align:center;line-height:1.1}
+.sum{background:var(--tinta);color:var(--crema);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;position:sticky;top:78px}
+.sum .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}
+.sum .big b{font-family:var(--serif);font-size:40px;line-height:1}
+.sum .free2{background:rgba(255,212,94,.12);border:1px solid rgba(255,212,94,.35);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.35}
+.sum .free2 b{color:var(--sol);font-family:var(--serif);font-size:24px;display:block;line-height:1.1}
+.sum .btn{width:100%}
+.reset{all:unset;cursor:pointer;font-size:13px;text-decoration:underline;opacity:.8;align-self:flex-start}
+.note{margin-top:16px;font-size:13.5px;color:var(--tinta2)}
+</style>
+<style>
+/* panes sueltos */
+.crh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.crh h3{font-family:var(--hand);font-weight:400;font-size:34px;line-height:1}
+.arr{display:flex;gap:8px}
+.arr button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;background:var(--tinta);color:var(--crema);display:grid;place-items:center;font-size:24px;line-height:1}
+.arr button:focus-visible{outline:3px solid var(--cielo3)}
+.arr button:disabled{opacity:.25;cursor:default}
+.tw{position:relative}
+.tw::after{content:"";position:absolute;top:0;right:-1px;bottom:14px;width:28px;background:linear-gradient(90deg,rgba(251,247,240,0),var(--crema));pointer-events:none;transition:opacity .3s}
+.tw.end::after{opacity:0}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track>.card{scroll-snap-align:start}
+.tbar{position:relative;height:10px;border-radius:999px;background:var(--cielo2);margin-top:6px;box-shadow:inset 0 0 0 1px #CFE3F1}
+.tbar i{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:var(--tinta);min-width:40px;transition:left .15s}
+.thint{display:flex;justify-content:space-between;font-size:13px;color:var(--tinta2);margin-top:8px;font-weight:700}
+.card{background:var(--blanco);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 30px -24px rgba(59,36,22,.7);transition:transform .3s var(--ease)}
+.card:hover{transform:translateY(-3px)}
+.card .im{position:relative;aspect-ratio:2.25/1;background:#EFE6DA;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .im img{transform:scale(1.05)}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .nm{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.1}
+.card .gm{font-size:13px;color:var(--tinta2)}
+.card .bf{margin-top:auto;padding-top:12px;border-top:1px dashed var(--linea);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card .bf small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--tinta2)}
+.add{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--tinta);color:var(--crema);font-weight:700;font-size:13px;padding:8px 12px;white-space:nowrap}
+.add.has{background:var(--cielo3)}
+.add:focus-visible{outline:3px solid var(--cielo3)}
+</style>
+<style>
+/* por qué */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wc{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.wc .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center}
+.wc .ic svg{width:24px;height:24px}
+.wc b{font-family:var(--serif);font-size:24px;line-height:1.1}
+.wc p{font-size:15px;color:var(--tinta2)}
+.trust{margin-top:22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:stretch}
+.trust>*{min-width:0}
+.found{position:relative;border-radius:24px;overflow:hidden;background:var(--cielo);min-height:340px}
+.found img{width:100%;height:100%;object-fit:cover;object-position:center 30%;position:absolute;inset:0}
+.found .q{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(251,247,240,.95);border-radius:16px;padding:14px 16px;font-size:14.5px}
+.found .q b{font-family:var(--hand);font-weight:400;font-size:24px;display:block;line-height:1.05;margin-bottom:4px}
+.props{background:var(--sol2);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.props ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.props li{display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:16px;align-items:start}
+.props li svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--blanco)}
+</style>
+<style>
+/* entrega */
+.exsec{background:linear-gradient(180deg,var(--crema),#F1E9DD)}
+.exh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.exh>*{min-width:0}
+.map{position:relative;border-radius:28px;overflow:hidden;background:var(--cielo2);border:1px solid #CFE3F1;padding:26px;display:flex;flex-direction:column;gap:10px}
+.map .pin{width:54px;height:54px;border-radius:16px;background:var(--sol);display:grid;place-items:center}
+.map .pin svg{width:28px;height:28px}
+.map b{font-family:var(--serif);font-size:26px;line-height:1.1}
+.map p{font-size:15.5px;color:var(--tinta2)}
+.map .hours{background:var(--blanco);border-radius:16px;padding:12px 14px;font-size:14.5px;border:1px dashed var(--cielo)}
+.exl{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px}
+.exl li{display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:16px}
+.exl li svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--cielo2)}
+
+/* cómo pedir */
+.cond{background:var(--tinta);color:var(--crema)}
+.cond .kick{color:var(--cielo)}
+.cond .lede{color:rgba(251,247,240,.8)}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.cg details{background:rgba(255,255,255,.05);border:1px solid rgba(251,247,240,.15);border-radius:18px;transition:background .2s}
+.cg details[open]{background:rgba(255,255,255,.1)}
+.cg summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr 18px;gap:12px;align-items:center;padding:16px}
+.cg summary::-webkit-details-marker{display:none}
+.cg summary .ic{width:44px;height:44px;border-radius:12px;background:var(--sol);color:var(--tinta);display:grid;place-items:center}
+.cg summary .ic svg{width:22px;height:22px}
+.cg summary b{display:block;font-size:16px}
+.cg summary small{display:block;font-size:13.5px;color:rgba(251,247,240,.72)}
+.cg summary .ch{transition:transform .25s;opacity:.7;font-size:20px}
+.cg details[open] .ch{transform:rotate(45deg)}
+.cg details p{padding:0 16px 16px 72px;font-size:14px;color:rgba(251,247,240,.82)}
+.cg details.hi{border-color:var(--sol)}
+.legal{margin-top:18px;font-size:13px;color:rgba(251,247,240,.65);max-width:90ch}
+
+/* cierre */
+.close{background:var(--cielo);text-align:center}
+.close h2{margin-bottom:12px}
+.close .lede{margin:0 auto 24px;color:var(--tinta)}
+.close .row{justify-content:center}
+.close .btn.line{color:var(--tinta)}
+footer{background:var(--tinta);color:var(--crema);padding-block:36px}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:14.5px}
+footer b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+footer a{color:var(--crema)}
+
+/* barra fija móvil */
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--tinta);color:var(--crema);border-radius:20px;padding:10px 10px 10px 16px;display:none;align-items:center;gap:12px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);transform:translateY(160%);transition:transform .35s var(--ease)}
+.dock.show{transform:none}
+.dock .t{flex:1;min-width:0;line-height:1.15}
+.dock .t b{font-family:var(--serif);font-size:24px;display:block}
+.dock .t small{font-size:12px;opacity:.75}
+.dock .btn{padding:12px 16px;font-size:14.5px}
+</style>
+<style>
+@media (max-width:980px){
+  .cwrap{grid-template-columns:minmax(0,1fr)}
+  .sum{position:static}
+  .track{grid-auto-columns:calc((100% - 16px)/2)}
+  .cg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  section{padding-block:52px}
+  .hgrid,.exh,.trust{grid-template-columns:minmax(0,1fr)}
+  .stage{height:470px;max-width:440px;margin-inline:auto;width:100%}
+  .stage .ph{width:190px}
+  .why{grid-template-columns:minmax(0,1fr)}
+  footer{padding-bottom:110px}
+  footer .cols{grid-template-columns:minmax(0,1fr)}
+  .logo span{display:none}
+  .steps{justify-content:flex-start}
+  .dock{display:flex}
+  .map{max-width:460px;margin-inline:auto;width:100%}
+}
+@media (max-width:560px){
+  .prom{grid-template-columns:minmax(0,1fr)}
+  .prom div{flex-direction:row;align-items:center;gap:14px;padding:12px 14px}
+  .prom b{font-size:34px;min-width:92px}
+  .kgrid{grid-template-columns:minmax(0,1fr)}
+  .cg{grid-template-columns:minmax(0,1fr)}
+  .track{grid-auto-columns:84%}
+  .arr button{width:40px;height:40px;font-size:22px}
+  .stage{height:350px}
+  .stage .ph{width:46%}
+  .proof{gap:6px 14px}
+  .proof small{width:100%}
+  .proof b{font-size:19px}
+  .proof i{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Secciones">
+  <div class="wrap">
+    <span class="logo"><img src="/assets/anaquel/tag.webp" alt=""><span>ALLERIA</span></span>
+    <div class="steps" id="steps">
+      <a href="#combos">Combos</a>
+      <a href="#panes">Panes sueltos</a>
+      <a href="#porque">Por qué</a>
+      <a href="#entrega">Retiro y envío</a>
+      <a href="#pedir">Cómo pedir</a>
+    </div>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+</nav>
+<header class="hero">
+  <video class="bgv" src="/assets/anaquel/real-focaccia.mp4" poster="/assets/anaquel/real-focaccia-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <div class="wrap hgrid">
+    <div>
+      <span class="kick">ALLERIA · Masa madre Cabudare</span>
+      <h1>Pan de verdad, <mark>horneado en Cabudare</mark>.</h1>
+      <p class="lede">Masa madre con más de 24 horas de fermentación, sin levadura comercial. Hacemos combos para la semana: se rebanan y se congelan. Retiras en la panificadora de Las Mercedes o te lo llevamos.</p>
+      <div class="prom">
+        <div><b class="num" data-count="24" data-pre="+" data-suf=" h">+24 h</b><span>de fermentación en cada pan</span></div>
+        <div><b class="num" data-count="1" data-suf=" día">1 día</b><span>de anticipación para tu pedido</span></div>
+        <div><b class="num">5</b><span>vecinos juntos = envío gratis</span></div>
+      </div>
+      <div class="row"><a class="btn sol" href="#combos">Ver los combos</a><a class="btn line" id="heroWa" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="ph p1"><img src="/assets/anaquel/real-ciabatta.jpg" alt=""></div>
+      <div class="ph p2"><img src="/assets/anaquel/real-hamburguesa.jpg" alt=""></div>
+      <span class="cap">Así sale del horno</span>
+    </div>
+  </div>
+  <div class="wrap"><div class="proof"><small>Masa madre Alleria</small><b>+24 h</b><i></i><b>Sin acidez</b><i></i><b>Se rebana y se congela</b></div></div>
+</header>
+
+<section id="combos" class="combosec">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kick">Combos de la semana</span>
+      <h2>Elige tu combo y armamos el pedido</h2>
+      <p class="lede">Cuatro combos con precio cerrado. Toca <b>+</b> o <b>−</b> en cada uno y ve al instante cuánto llevas. Al final lo envías por WhatsApp con un toque.</p>
+    </div>
+    <div class="cwrap">
+      <div class="kgrid rv" id="kgrid"></div>
+      <aside class="sum" aria-live="polite">
+        <div class="r"><span>Combos</span><b class="num" id="tU">0</b></div>
+        <div class="r big"><span>Total del pedido</span><b class="money" id="tC">$0,00</b></div>
+        <div class="free2"><b id="tFree">Envío por confirmar</b><span id="tFreeMsg">Con 5 combos o más en una misma zona, el envío va por nuestra cuenta.</span></div>
+        <a class="btn wa" id="sendWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Enviar pedido por WhatsApp</a>
+        <a class="btn line" id="sendMail">Enviar por correo</a>
+        <button class="reset" type="button" id="reset">Volver a cero</button>
+      </aside>
+    </div>
+    <p class="note">Precios en USD por combo. Pedidos con 1 día de anticipación. Panes sueltos y hogazas se cotizan en el mismo chat según lo que salga del horno ese día.</p>
+  </div>
+</section>
+<section id="panes">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kick">Panes sueltos y hogazas</span>
+      <h2>También se lleva pan suelto</h2>
+      <p class="lede">Lo que salga del horno cada día: hogazas, ciabattas, focaccia, campesino y panecillos. Desliza, elige y lo sumamos al mismo pedido.</p>
+    </div>
+    <div id="pgrid" class="rv"></div>
+    <p class="note">El pan suelto se cotiza en el chat porque horneamos todos los días: te decimos qué hay disponible cuando cierras el pedido.</p>
+  </div>
+</section>
+
+<section id="porque">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kick">Por qué masa madre</span>
+      <h2>Fermentado lento, se siente en el pan</h2>
+    </div>
+    <div class="why">
+      <div class="wc rv"><span class="ic" style="background:var(--sol2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Más de 24 horas</b><p>Fermentación larga, sin levadura comercial. Ese tiempo es el que hace la miga y el sabor.</p></div>
+      <div class="wc rv"><span class="ic" style="background:var(--cielo2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19c4-1 5-4 5-8 0-3 1-5 3-5s3 2 3 5c0 4 1 7 5 8"/><path d="M9 19h6"/></svg></span><b>Sin acidez</b><p>La masa madre bien llevada no sabe a vinagre. Pan de corteza firme y miga suave, sin ese fondo ácido que espanta a quien no la conoce.</p></div>
+      <div class="wc rv"><span class="ic" style="background:var(--coral2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 0-8 8"/><path d="M12 4v8l4 2"/><path d="M16 20l2 2 4-4"/></svg></span><b>Se rebana y se congela</b><p>Te lo entregamos rebanado si quieres. Al congelador y sale como recién horneado, tostado un minuto.</p></div>
+    </div>
+    <div class="trust">
+      <div class="found rv"><img src="/assets/anaquel/fundadores.jpg" alt="Gustavo y Eftimia, fundadores de Alleria" loading="lazy"><div class="q"><b>Lo horneamos nosotros.</b>Somos Gustavo y Eftimia. La panificadora de Cabudare es nuestra casa: cada combo sale de ahí el mismo día que lo retiras.</div></div>
+      <div class="props rv">
+        <span class="kick">Lo que ganas con masa madre</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#3B2416" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Menos gluten.</b> La fermentación larga predigiere parte del gluten: hay quien lo tolera mejor que el pan industrial.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#3B2416" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Menos azúcar.</b> Sin azúcar añadida en la masa. Solo harina, agua, sal y masa madre.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#3B2416" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Rinde más.</b> Un pan de masa madre llena con menos: se corta fino, aguanta varios días y no se deshace.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="entrega" class="exsec">
+  <div class="wrap exh">
+    <div class="map rv">
+      <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2416" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <b>Panificadora Alleria · Cabudare</b>
+      <p>Las Mercedes, calle 5, lote 20, #20-37.<br><em>Detrás de Panadería San Benito.</em></p>
+      <div class="hours">Retiro coordinado por WhatsApp · el pedido se prepara con <b>1 día de anticipación</b>.</div>
+    </div>
+    <div class="rv">
+      <span class="kick">Retiro y envío</span>
+      <h2 style="margin-top:10px">Lo retiras en la planta o te lo llevamos</h2>
+      <p class="lede" style="margin-top:14px">Estamos en Cabudare, en Las Mercedes: puedes venir por tu combo el día que acordemos. Si están cerca, llevamos el pedido. Y si se organizan varios vecinos, el envío va por nuestra cuenta.</p>
+      <ul class="exl">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#3B2416" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>Retiro en la panificadora, detrás de Panadería San Benito.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#3B2416" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>Envío en Cabudare y zonas cercanas, coordinado por WhatsApp.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#3B2416" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><b>Compra agrupada: 5 vecinos = envío gratis.</b> Junta los pedidos de tu urbanización o de la garita y salimos una sola vez.</li>
+      </ul>
+      <div class="row" style="margin-top:24px">
+        <a class="btn wa" id="ctaFamiglia" target="_blank" rel="noopener">Quiero compra agrupada · FAMIGLIA</a>
+        <a class="btn line" id="ctaInsieme" target="_blank" rel="noopener">¿Qué sale hoy? · INSIEME</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pedir" class="cond">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kick">Cómo pedir</span>
+      <h2>Todo claro antes de pedir</h2>
+      <p class="lede">Toca cada paso para ver el detalle.</p>
+    </div>
+    <div class="cg">
+      <details class="hi" open><summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7"/></svg></span><span><b>1 · Elige tu combo</b><small>Combos con precio cerrado</small></span><span class="ch" aria-hidden="true">+</span></summary><p>Arriba están los cuatro combos con su precio. Suma los que quieras y el total se arma solo. Si quieres pan suelto, lo agregas en el mismo chat.</p></details>
+      <details><summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span><b>2 · Envíalo por WhatsApp</b><small>Un toque, sin formularios</small></span><span class="ch" aria-hidden="true">+</span></summary><p>El botón arma el mensaje con tu pedido y el total. Solo pon tu nombre y si lo retiras o te lo llevamos.</p></details>
+      <details><summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>3 · Confirma 1 día antes</b><small>Horneamos sobre pedido</small></span><span class="ch" aria-hidden="true">+</span></summary><p>Todo se amasa con 24 horas de fermentación. Por eso cerramos el pedido con un día de anticipación y te confirmamos la hora de retiro o de entrega.</p></details>
+      <details><summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><span><b>4 · Retira o recibe</b><small>Cabudare y zonas cercanas</small></span><span class="ch" aria-hidden="true">+</span></summary><p>En la panificadora de Las Mercedes, calle 5, lote 20, #20-37, detrás de Panadería San Benito. O te lo llevamos y, si son 5 vecinos o más, el envío va por nuestra cuenta.</p></details>
+      <details><summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span><b>5 · Rebana y congela</b><small>Pan para toda la semana</small></span><span class="ch" aria-hidden="true">+</span></summary><p>Si quieres, te lo entregamos rebanado. Lo guardas en el congelador y lo tostas un minuto: como recién horneado, sin merma.</p></details>
+      <details><summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span><span><b>Pago al confirmar</b><small>Se acuerda en el chat</small></span><span class="ch" aria-hidden="true">+</span></summary><p>Al cerrar el pedido acordamos por WhatsApp la forma y el momento del pago, antes de hornear. Los precios están en USD.</p></details>
+    </div>
+    <p class="legal">Los precios y la disponibilidad de panes sueltos pueden variar con el tiempo; cualquier cambio se avisa al confirmar el pedido.</p>
+  </div>
+</section>
+<section class="close">
+  <div class="wrap rv">
+    <h2>Un combo hoy, pan para toda la semana</h2>
+    <p class="lede">Escríbenos y te decimos qué está saliendo del horno. Los pedidos se cierran con un día de anticipación.</p>
+    <div class="row"><a class="btn dark" id="ctaCierre" target="_blank" rel="noopener">Pedir por WhatsApp</a><a class="btn line" href="#combos">Revisar mi pedido</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div><b>Contacto</b>WhatsApp +58 412-263 2864<br>alleriacoffeebar@gmail.com<br><a href="https://instagram.com/alleriacoffeebar" target="_blank" rel="noopener">@alleriacoffeebar</a></div>
+    <div><b>Panificadora · Cabudare</b>Las Mercedes, calle 5, lote 20, #20-37<br>Detrás de Panadería San Benito · retiro con cita</div>
+    <div><b>Tienda · Barquisimeto</b>Nueva Segovia, calle 6 entre carreras 1 y 2, edificio Chamonix, local 2 · Lun a sáb, 8 a. m. a 8 p. m.</div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><div class="t"><b class="money" id="dT">$0,00</b><small id="dS">0 combos</small></div><a class="btn wa" id="dWa" target="_blank" rel="noopener">Enviar pedido</a></div>
+
+<script>
+(function(){
+const WA="584122632864",MAIL="alleriacoffeebar@gmail.com";
+const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+const f2=n=>"$"+n.toFixed(2).replace(".",",");
+const IMG=n=>"/assets/anaquel/cat/"+n+".jpg";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+/* Combos: precios cerrados. Nombres y descripciones se pueden ajustar aquí sin tocar el resto. */
+const K=[
+ {id:"prueba",nm:"Combo 1 · Prueba & Pausa",ds:"1 Pan Campesino + 1 Focaccia (16×13 cm) + 1 Galleta de Avena con Arándanos. (Ahorro de $1,00 frente a llevar suelto; entrada práctica para probar sin compromiso).",p:6.50,img:null},
+ {id:"diario",nm:"Combo 2 · Diario & Deporte",ds:"1 Pan de Sándwich Integral Grande (rebanado) + 1 Pan Campesino Integral + 1 Galleta de Avena con Arándanos. (Ahorro de $1,00 frente a llevar suelto; pensado para rutina diaria, ejercicio y congelar por porciones).",p:12.00,img:null},
+ {id:"hogar",nm:"Combo 3 · Hogar Cabudare",ds:"1 Pan de Sándwich Grande (blanco o integral, rebanado) + 1 Hogaza a elección o Ciabatta de Aceitunas + 1 Pan Campesino. (Variedad armada para casa sin armar pedido por pedido).",p:12.00,img:null},
+ {id:"mesa",nm:"Combo 4 · Mesa Completa",ds:"1 Pan de Sándwich Integral Grande (rebanado) + 1 Hogaza de sabor + 1 Focaccia (16×13 cm) + 1 Rol de Canela o Rol de Manzana. (Para compartir o resolver la mesa con salado, pan de molde y dulce).",p:15.00,img:null}
+];
+const Q={};K.forEach(k=>Q[k.id]=0);
+try{const s=JSON.parse(localStorage.getItem("alleria_cabudare")||"null");if(s)K.forEach(k=>{if(Number.isInteger(s[k.id])&&s[k.id]>=0&&s[k.id]<50)Q[k.id]=s[k.id]})}catch(e){}
+
+/* combos */
+const kgrid=$("kgrid");
+K.forEach(k=>{const a=document.createElement("article");a.className="kcard";
+  a.innerHTML=`<div class="im">${k.img?`<img src="${IMG(k.img)}" alt="${esc(k.nm)}" loading="lazy">`:`<div class="esp"><i>foto del combo<br>próximamente</i></div>`}</div>
+  <div class="bd"><span class="nm">${esc(k.nm)}</span><span class="ds">${esc(k.ds)}</span>
+  <span class="pr"><b class="money">${f2(k.p)}</b><small>por combo</small></span>
+  <div class="stp"><button type="button" data-m="${k.id}" aria-label="Quitar un ${esc(k.nm)}">−</button><output id="q-${k.id}">0</output><button type="button" data-p="${k.id}" aria-label="Agregar un ${esc(k.nm)}">+</button></div></div>`;
+  kgrid.appendChild(a)});
+function totals(){let u=0,c=0;K.forEach(k=>{const q=Q[k.id];u+=q;c+=q*k.p});return{u,c}}
+function msg(){const ls=K.filter(k=>Q[k.id]>0).map(k=>`• ${Q[k.id]} × ${k.nm} = ${f2(Q[k.id]*k.p)}`);const t=totals();
+  return "Hola Alleria. Quiero hacer un pedido a la panificadora de Cabudare.\nNombre: \nRetiro en planta / Envío: \n\n"+(ls.length?ls.join("\n"):"(todavía sin combos: quiero que me aconsejen)")+"\n\nTotal: "+f2(t.c)+"\nPanes sueltos que quiero sumar: \n¿Cuándo está listo?"}
+function calc(){const t=totals();
+  K.forEach(k=>{const o=$("q-"+k.id);if(o)o.textContent=Q[k.id]});
+  $("tU").textContent=t.u;$("tC").textContent=f2(t.c);
+  const free=t.u>=5;
+  $("tFree").textContent=free?"Envío gratis":"Envío por confirmar";
+  $("tFreeMsg").textContent=free?"Son "+t.u+" combos: si van a una misma zona de Cabudare, el envío va por nuestra cuenta.":"Con 5 combos o más en una misma zona, el envío va por nuestra cuenta. Te faltan "+(5-t.u)+".";
+  const m=msg();$("sendWa").href=wa(m);$("dWa").href=wa(m);$("heroWa").href=wa(m);$("ctaCierre").href=wa(m);
+  $("sendMail").href="mailto:"+MAIL+"?subject="+encodeURIComponent("Pedido Cabudare")+"&body="+encodeURIComponent(m);
+  $("dT").textContent=f2(t.c);$("dS").textContent=t.u+(t.u===1?" combo":" combos");
+  try{localStorage.setItem("alleria_cabudare",JSON.stringify(Q))}catch(e){}}
+kgrid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.m||b.dataset.p;Q[id]=b.dataset.p?Math.min(49,Q[id]+1):Math.max(0,Q[id]-1);calc()});
+$("reset").addEventListener("click",()=>{K.forEach(k=>Q[k.id]=0);calc()});
+calc();
+
+/* panes sueltos */
+const PN=[
+ {nm:"Mini hogaza",gm:"200 g · jalapeño, canela o ajo",img:"mini"},
+ {nm:"Pack 3 mini hogazas",gm:"3 × 200 g · los tres sabores",img:"mini-pack"},
+ {nm:"Ciabatta natural",gm:"Unidad",img:"ciabatta-nat"},
+ {nm:"Ciabatta con aceitunas",gm:"200 g · aceitunas negras",img:"ciabatta"},
+ {nm:"Ciabatta tomate seco",gm:"200 g · tomate seco",img:"ciabatta-tom"},
+ {nm:"Focaccia",gm:"16 × 13 cm · aceite de oliva",img:"focaccia"},
+ {nm:"Pan campesino",gm:"Unidad · corteza gruesa",img:"campesino"},
+ {nm:"Pan campesino integral",gm:"Unidad",img:"campesino-int"},
+ {nm:"Pan de hamburguesa",gm:"Pack de 4 · con chía",img:"hamburguesa"},
+ {nm:"Sándwich blanco",gm:"1 kg · 8 a 9 sándwiches",img:"sand-blanco"},
+ {nm:"Sándwich integral 7 semillas",gm:"1 kg · 8 a 9 sándwiches",img:"sand-int"},
+ {nm:"Pan de jamón",gm:"200 g · jamón, tocineta, pasas y aceitunas",img:"panjamon"}
+];
+const pcard=p=>`<article class="card"><div class="im"><img src="${IMG(p.img)}" alt="${p.nm}" loading="lazy"></div>
+  <div class="bd"><span class="nm">${p.nm}</span><span class="gm">${p.gm}</span>
+  <div class="bf"><small>Se cotiza en el chat</small><button class="add" type="button" data-pane="${p.nm}">+ Pedir</button></div></div></article>`;
+const pgrid=$("pgrid");
+pgrid.innerHTML=`<div class="crh"><h3>Del horno de hoy</h3><span class="arr"><button type="button" data-dir="-1" aria-label="Ver panes anteriores">‹</button><button type="button" data-dir="1" aria-label="Ver más panes">›</button></span></div>
+<div class="tw" id="ptw"><div class="track" id="ptrk">${PN.map(pcard).join("")}</div></div>
+<div class="tbar"><i id="ptb"></i></div>
+<div class="thint"><span>← Deslice para ver más</span><span id="ptc"></span></div>`;
+const ptrk=$("ptrk"),ptw=$("ptw"),ptb=$("ptb");
+function pbar(){const max=ptrk.scrollWidth-ptrk.clientWidth,f=ptrk.clientWidth/ptrk.scrollWidth,p=max>0?ptrk.scrollLeft/max:0;
+  ptb.style.width=(f*100)+"%";ptb.style.left=(p*(1-f)*100)+"%";
+  const w=ptrk.children[0]?.getBoundingClientRect().width||1,per=Math.max(1,Math.round(ptrk.clientWidth/w)),n=ptrk.children.length,first=Math.min(n,Math.round(ptrk.scrollLeft/(w+16))+1);
+  $("ptc").textContent=first+"–"+Math.min(n,first+per-1)+" de "+n;
+  ptw.classList.toggle("end",p>.98||max<=0);
+  pgrid.querySelectorAll("[data-dir]").forEach(b=>b.disabled=b.dataset.dir<0?ptrk.scrollLeft<4:p>.98)}
+ptrk.addEventListener("scroll",pbar,{passive:true});addEventListener("resize",pbar);pbar();
+pgrid.addEventListener("click",e=>{const ar=e.target.closest("[data-dir]");if(ar){ptrk.scrollBy({left:+ar.dataset.dir*ptrk.clientWidth*.9,behavior:"smooth"});return}
+  const b=e.target.closest("[data-pane]");if(!b)return;
+  window.open(wa("Hola Alleria. Quiero pedir pan suelto en Cabudare: "+b.dataset.pane+". ¿Hay disponible para esta semana?"),"_blank","noopener")});
+
+/* llamadas a la acción con palabra clave */
+$("ctaFamiglia").href=wa("Hola Alleria. FAMIGLIA: quiero armar una compra agrupada en mi urbanización de Cabudare. Somos ___ vecinos y queremos ___ combos. ¿Cómo lo coordinamos?");
+$("ctaInsieme").href=wa("Hola Alleria. INSIEME: ¿qué está saliendo hoy del horno en Cabudare? Quiero pedir pan suelto.");
+
+/* animaciones */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count,pre=el.dataset.pre||"",suf=el.dataset.suf||"";let t0=null;
+  const st=ts=>{t0=t0||ts;const k=Math.min(1,(ts-t0)/1100);el.textContent=pre+Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(st)};el.textContent=pre+"0"+suf;setTimeout(()=>requestAnimationFrame(st),350)});
+
+/* navegación, progreso y barra móvil */
+const links=[...document.querySelectorAll("#steps a")],secs=links.map(a=>document.querySelector(a.getAttribute("href"))),prog=$("prog"),dock=$("dock"),sum=document.querySelector(".sum");
+function onScroll(){const h=document.documentElement;prog.style.width=Math.min(100,h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+"%";
+  let k=-1;secs.forEach((s,j)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)k=j});
+  links.forEach((a,j)=>{const on=j===k;if(on&&!a.classList.contains("on")){const st=$("steps");st.scrollTo({left:a.offsetLeft-st.clientWidth/2+a.clientWidth/2,behavior:"smooth"})}a.classList.toggle("on",on)});
+  const r=sum.getBoundingClientRect();dock.classList.toggle("show",h.scrollTop>innerHeight*.8&&!(r.top<innerHeight&&r.bottom>0))}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>

@@ -162,6 +162,15 @@ header.hero h1{font-family:var(--serif);font-weight:700;color:#3B2418;font-size:
 .pstp output{flex:1;text-align:center;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
 .pnote{margin-top:16px;font-size:13.5px;color:var(--tinta2);max-width:80ch}
 
+/* catálogo clasificado: un bloque abierto por grupo, con subtítulo claro */
+.pgroups{display:flex;flex-direction:column;gap:34px}
+.pgrp{min-width:0}
+.pgh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--linea)}
+.pgh h3{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(23px,2.6vw,29px);line-height:1.08}
+.pgh p{margin:0;font-size:13.5px;color:var(--tinta2);flex:1;min-width:120px}
+.pgh .cnt{flex:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--tinta2);white-space:nowrap}
+@media (max-width:560px){.pgroups{gap:28px}.pgh{gap:6px}.pgh p{flex:1 0 100%;order:3}}
+
 /* aviso breve al sumar a la bolsa */
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);z-index:70;background:var(--tinta);color:var(--crema);font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 16px 30px -14px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 28px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -320,10 +329,10 @@ footer a{color:var(--crema)}
   <div class="wrap">
     <div class="head rv">
       <span class="kick">Panes sueltos</span>
-      <h2>Panes sueltos, listos por encargo</h2>
-      <p class="lede">Los que más salen de nuestro horno. Suma con <b>+</b> y <b>−</b> y se van a la misma bolsa que tus combos: el precio se confirma al instante en el chat.</p>
+      <h2>Elige por grupo: salados, dulces, galletas y pan de jamón</h2>
+      <p class="lede">Dieciocho opciones ordenadas en cuatro grupos. Suma con <b>+</b> y <b>−</b> en cualquier tarjeta y se van a la misma bolsa que tus combos: el precio se confirma al instante en el chat.</p>
     </div>
-    <div id="pgrid" class="pgrid rv"></div>
+    <div id="pgroups" class="pgroups rv"></div>
     <p class="pnote">Panes sueltos por encargo con 1 día de anticipación. Confirmamos disponibilidad y precio al instante en el chat; el envío gratis aplica juntando 5 o más piezas.</p>
   </div>
 </section>
@@ -414,17 +423,37 @@ const K=[
   {id:"hogar",nm:"Combo 3 · Hogar Cabudare",ds:"1 Pan de Sándwich Grande (blanco o integral, rebanado) + 1 Hogaza a elección o Ciabatta de Aceitunas + 1 Pan Campesino.",nt:"Variedad resuelta para la semana en casa.",p:12.00,img:"/assets/cabudare/combo-3-hogar-cabudare.jpg"},
   {id:"mesa",nm:"Combo 4 · Mesa Completa",ds:"1 Pan de Sándwich Integral Grande (rebanado) + 1 Hogaza de sabor + 1 Focaccia (16×13 cm) + 1 Rol de Canela o Manzana.",nt:"Salado, pan diario y toque dulce en un solo pedido.",p:15.00,img:"/assets/cabudare/combo-4-mesa-completa.jpg"}
 ];
-/* Panes sueltos: entran a la misma bolsa que los combos. Sin precios inventados: se confirman en el chat. */
+/* Catálogo suelto (18 tarjetas): misma bolsa que los combos. Sin precios inventados: se confirman en el chat.
+   g = grupo al que pertenece la tarjeta. Los ids se mantienen entre versiones para no perder cantidades guardadas. */
 const PN=[
-  {id:"campesino",nm:"Pan Campesino",img:"/assets/anaquel/cat/campesino.jpg"},
-  {id:"campesino-int",nm:"Pan Campesino Integral",img:"/assets/anaquel/cat/campesino-int.jpg"},
-  {id:"sand-blanco",nm:"Pan de Sándwich Blanco (rebanado)",img:"/assets/anaquel/cat/sand-blanco.jpg"},
-  {id:"sand-int",nm:"Pan de Sándwich Integral (rebanado)",img:"/assets/anaquel/cat/sand-int.jpg"},
-  {id:"focaccia",nm:"Focaccia (16×13 cm)",img:"/assets/anaquel/cat/focaccia.jpg"},
-  {id:"ciabatta",nm:"Ciabatta",img:"/assets/anaquel/cat/ciabatta.jpg"},
-  {id:"mini-pack",nm:"Pack de 3 Mini Hogazas",img:"/assets/cabudare/mini-pack-3.jpg"},
-  {id:"panjamon",nm:"Pan de Jamón (temporada)",img:"/assets/anaquel/cat/panjamon.jpg"}
+  {id:"campesino",g:"sal",nm:"Pan Campesino",img:"/assets/anaquel/cat/campesino.jpg"},
+  {id:"campesino-int",g:"sal",nm:"Pan Campesino Integral",img:"/assets/anaquel/cat/campesino-int.jpg"},
+  {id:"sand-blanco",g:"sal",nm:"Pan de Sándwich Blanco (rebanado)",img:"/assets/anaquel/cat/sand-blanco.jpg"},
+  {id:"sand-int",g:"sal",nm:"Pan de Sándwich Integral (rebanado)",img:"/assets/anaquel/cat/sand-int.jpg"},
+  {id:"focaccia",g:"sal",nm:"Focaccia (16×13 cm)",img:"/assets/anaquel/cat/focaccia.jpg"},
+  {id:"ciabatta",g:"sal",nm:"Ciabatta",img:"/assets/anaquel/cat/ciabatta.jpg"},
+  {id:"mini-pack",g:"sal",nm:"Pack de 3 Mini Hogazas",img:"/assets/cabudare/mini-pack-3.jpg"},
+  {id:"rol-canela",g:"dul",nm:"Rol de Canela",img:"/assets/cabudare/rol-canela.jpg"},
+  {id:"rol-manzana",g:"dul",nm:"Rol de Canela y Manzana",img:"/assets/cabudare/rol-manzana.jpg"},
+  {id:"rol-chocolate",g:"dul",nm:"Rol de Chocolate",img:"/assets/cabudare/rol-chocolate.jpg"},
+  {id:"golfeado",g:"dul",nm:"Golfeado",img:"/assets/cabudare/golfeado.jpg"},
+  {id:"galleta-avena",g:"gal",nm:"Galleta de Avena con Arándano",img:"/assets/cabudare/galleta-avena-arandanos.jpg"},
+  {id:"polvorosa",g:"gal",nm:"Polvorosa de Almendra",img:"/assets/cabudare/polvorosa-almendra.jpg"},
+  {id:"panjamon",g:"jam",nm:"Pan de Jamón Grande",img:"/assets/anaquel/cat/panjamon.jpg"},
+  {id:"jam-rol",g:"jam",nm:"Pan de Jamón Grande en Rol",img:"/assets/cabudare/pan-jamon-rol.jpg"},
+  {id:"promo-2",g:"jam",nm:"Promo 2x Pan de Jamón Grande",img:"/assets/anaquel/cat/panjamon.jpg"},
+  {id:"promo-3",g:"jam",nm:"Promo 3x Pan de Jamón Grande",img:"/assets/anaquel/cat/panjamon.jpg"},
+  {id:"promo-4",g:"jam",nm:"Promo 4x Pan de Jamón Grande (incluye Rol de Canela)",img:"/assets/anaquel/cat/panjamon.jpg"}
 ];
+/* Bloques de #panes, en este orden. */
+const GRP=[
+  {k:"sal",t:"Panes salados",s:"Hogazas, molde rebanado, focaccia y ciabatta de masa madre."},
+  {k:"dul",t:"Panes dulces (roles)",s:"Roles recién horneados, para el desayuno o la merienda."},
+  {k:"gal",t:"Galletas",s:"Para la lonchera, la oficina o el café de la tarde."},
+  {k:"jam",t:"Pan de Jamón Grande y promociones",s:"Temporada decembrina y promos por volumen."}
+];
+/* Agrupación del mensaje y del resumen: los roles y las galletas van juntos. */
+const MG=[{h:"Panes salados",ks:["sal"]},{h:"Panes dulces y galletas",ks:["dul","gal"]},{h:"Pan de Jamón Grande y promos",ks:["jam"]}];
 const Q={};K.forEach(k=>Q[k.id]=0);
 const P={};PN.forEach(p=>P[p.id]=0);
 let MODE="";
@@ -443,17 +472,20 @@ K.forEach(k=>{const a=document.createElement("article");a.className="kcard";
   <div class="stp"><button type="button" data-m="${k.id}" aria-label="Quitar un ${esc(k.nm)}">−</button><output id="q-${k.id}">0</output><button type="button" data-p="${k.id}" aria-label="Agregar un ${esc(k.nm)}">+</button></div></div>`;
   kgrid.appendChild(a)});
 function totals(){let uc=0,up=0,c=0;K.forEach(k=>{uc+=Q[k.id];c+=Q[k.id]*k.p});PN.forEach(p=>up+=P[p.id]);return{uc,up,u:uc+up,c}}
-function msg(){const t=totals(),cb=K.filter(k=>Q[k.id]>0),pb=PN.filter(p=>P[p.id]>0);
+function grpItems(g){return PN.filter(p=>g.ks.indexOf(p.g)>-1&&P[p.id]>0)}
+function msg(){const t=totals(),cb=K.filter(k=>Q[k.id]>0);
   const head="Hola Alleria, quiero hacer un pedido en Cabudare"+(MODE==="famiglia"?" · FAMIGLIA":MODE==="insieme"?" · INSIEME":"")+":";
-  let out=head+"\n";
+  let out=head+"\n",any=false;
   if(cb.length)out+="\n*Combos:*\n"+cb.map(k=>`• ${Q[k.id]}x ${k.nm} (${f2(Q[k.id]*k.p)})`).join("\n")+"\n";
-  if(pb.length)out+="\n*Panes sueltos:*\n"+pb.map(p=>`• ${P[p.id]}x ${p.nm}`).join("\n")+"\n";
-  if(!cb.length&&!pb.length)out+="\n(todavía sin piezas: quiero que me aconsejen)\n";
-  return out+"\nSubtotal combos: "+f2(t.c)+" (+ panes sueltos por confirmar en el chat)"}
-function renderLines(){const cb=K.filter(k=>Q[k.id]>0),pb=PN.filter(p=>P[p.id]>0);
-  $("lines").innerHTML=(cb.length?'<div class="blk"><h4>Combos</h4>'+cb.map(k=>`<div class="ln"><span class="q">${Q[k.id]}×</span><span class="nm2">${esc(k.nm)}</span><b class="v">${f2(Q[k.id]*k.p)}</b></div>`).join("")+"</div>":"")
-   +(pb.length?'<div class="blk"><h4>Panes sueltos</h4>'+pb.map(p=>`<div class="ln"><span class="q">${P[p.id]}×</span><span class="nm2">${esc(p.nm)}<small>Precio por confirmar en el chat</small></span><b class="v">—</b></div>`).join("")+"</div>":"")
-   +(cb.length||pb.length?"":'<p class="empty">Aún sin piezas. Suma combos o panes sueltos y los ves aquí.</p>');
+  MG.forEach(g=>{const it=grpItems(g);if(!it.length)return;any=true;
+    out+="\n*"+g.h+":*\n"+it.map(p=>`• ${P[p.id]}x ${p.nm}`).join("\n")+"\n"});
+  if(!cb.length&&!any)out+="\n(todavía sin piezas: quiero que me aconsejen)\n";
+  return out+"\nSubtotal combos: "+f2(t.c)+" (+ productos sueltos/promos por confirmar en el chat)"}
+function renderLines(){const cb=K.filter(k=>Q[k.id]>0);
+  let h=cb.length?'<div class="blk"><h4>Combos</h4>'+cb.map(k=>`<div class="ln"><span class="q">${Q[k.id]}×</span><span class="nm2">${esc(k.nm)}</span><b class="v">${f2(Q[k.id]*k.p)}</b></div>`).join("")+"</div>":"";
+  MG.forEach(g=>{const it=grpItems(g);if(!it.length)return;
+    h+='<div class="blk"><h4>'+g.h+'</h4>'+it.map(p=>`<div class="ln"><span class="q">${P[p.id]}×</span><span class="nm2">${esc(p.nm)}<small>Precio por confirmar en el chat</small></span><b class="v">—</b></div>`).join("")+"</div>"});
+  $("lines").innerHTML=h||'<p class="empty">Aún sin piezas. Suma combos o panes sueltos y los ves aquí.</p>';
   $("totRow").classList.toggle("is-off",!cb.length)}
 function calc(){const t=totals();
   K.forEach(k=>{const o=$("q-"+k.id);if(o)o.textContent=Q[k.id]});
@@ -468,17 +500,19 @@ function calc(){const t=totals();
   const pay={};K.forEach(k=>pay[k.id]=Q[k.id]);pay.p=P;pay.m=MODE;
   try{localStorage.setItem("alleria_cabudare",JSON.stringify(pay))}catch(e){}}
 
-/* panes sueltos: misma bolsa, control − / + por tarjeta */
-const pgrid=$("pgrid");
-pgrid.innerHTML=PN.map(p=>`<article class="pcard"><div class="im"><img src="${p.img}" alt="${esc(p.nm)}" width="1200" height="896" loading="lazy"></div>
+/* panes sueltos: misma bolsa, control − / + por tarjeta, ordenados en 4 bloques */
+const pgroups=$("pgroups");
+const pcard=p=>`<article class="pcard"><div class="im"><img src="${p.img}" alt="${esc(p.nm)}" width="1200" height="896" loading="lazy"></div>
   <div class="bd"><h3 class="nm">${esc(p.nm)}</h3><small class="cq">Precio por confirmar en el chat</small>
-  <div class="pstp"><button type="button" data-pm="${p.id}" aria-label="Quitar un ${esc(p.nm)}">−</button><output id="pq-${p.id}">0</output><button type="button" data-pp="${p.id}" aria-label="Agregar un ${esc(p.nm)}">+</button></div></div></article>`).join("");
+  <div class="pstp"><button type="button" data-pm="${p.id}" aria-label="Quitar un ${esc(p.nm)}">−</button><output id="pq-${p.id}">0</output><button type="button" data-pp="${p.id}" aria-label="Agregar un ${esc(p.nm)}">+</button></div></div></article>`;
+pgroups.innerHTML=GRP.map(g=>{const it=PN.filter(p=>p.g===g.k);
+  return `<section class="pgrp" aria-labelledby="pg-${g.k}"><div class="pgh"><h3 id="pg-${g.k}">${esc(g.t)}</h3><p>${esc(g.s)}</p><span class="cnt">${it.length} ${it.length===1?"opción":"opciones"}</span></div><div class="pgrid">${it.map(pcard).join("")}</div></section>`}).join("");
 
 /* aviso breve al sumar, sin sacar al usuario de la página */
 let tTimer;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(tTimer);tTimer=setTimeout(()=>el.classList.remove("show"),1600)}
 
 kgrid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.m||b.dataset.p;Q[id]=b.dataset.p?Math.min(49,Q[id]+1):Math.max(0,Q[id]-1);if(b.dataset.p)toast("Agregado a tu pedido");calc()});
-pgrid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.pm||b.dataset.pp;P[id]=b.dataset.pp?Math.min(49,P[id]+1):Math.max(0,P[id]-1);if(b.dataset.pp)toast("Agregado a tu pedido");calc()});
+pgroups.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.pm||b.dataset.pp;P[id]=b.dataset.pp?Math.min(49,P[id]+1):Math.max(0,P[id]-1);if(b.dataset.pp)toast("Agregado a tu pedido");calc()});
 $("modes").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;MODE=MODE===b.dataset.mode?"":b.dataset.mode;calc()});
 $("reset").addEventListener("click",()=>{K.forEach(k=>Q[k.id]=0);PN.forEach(p=>P[p.id]=0);MODE="";calc()});
 calc();

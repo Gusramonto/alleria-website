@@ -72,18 +72,24 @@ p{margin:0}
 .prog{height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cielo),var(--sol),var(--coral))}
 </style>
 <style>
-/* portada: foto única, texto nítido a la izquierda y panes a la derecha */
-.hero{background:linear-gradient(180deg,#FFFDF9 0%,var(--crema) 100%);padding-block:36px 0}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:36px;align-items:center}
-.hgrid>*{min-width:0}
-.hero .kick{color:var(--cielo3)}
-.hero h1{font-size:clamp(32px,4.4vw,54px);line-height:1.02;margin:14px 0 16px;letter-spacing:-.01em}
-.hero h1 mark{background:linear-gradient(transparent 58%,rgba(255,212,94,.7) 58% 94%,transparent 94%);color:inherit}
-.hero .lede{max-width:46ch;color:var(--tinta2)}
-.hero .row{margin-top:24px}
-.hphoto{margin:0;border-radius:24px;overflow:hidden;background:#EFE6DA;box-shadow:0 34px 60px -36px rgba(59,36,22,.6)}
-.hphoto img{width:100%;height:100%;object-fit:cover;object-position:center;aspect-ratio:1376/768}
-.trustbar{margin-top:32px;border-top:1px solid var(--linea);padding-block:14px 4px;font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--tinta2)}
+/* portada: foto a sangre (full-bleed) y texto sobre el lino de la izquierda */
+header.hero{position:relative;width:100%;min-height:clamp(560px,76vh,720px);display:flex;align-items:center;overflow:hidden;padding:0;background:#F7F1E8}
+header.hero img.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:0}
+header.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(247,241,232,.72) 0%,rgba(247,241,232,.38) 38%,rgba(247,241,232,0) 54%)}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:clamp(56px,6vw,84px) 28px}
+.hero-copy{max-width:min(470px,44%)}
+.hero-eyebrow{display:block;font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;font-weight:600;color:#2F668A}
+header.hero h1{font-family:var(--serif);font-weight:700;color:#3B2418;font-size:clamp(2.35rem,3.8vw,3.35rem);line-height:1.06;margin:12px 0 0;letter-spacing:-.01em}
+.hero-sub{margin-top:14px;font-family:var(--sans);font-size:1.02rem;line-height:1.5;color:#3B2418;max-width:42ch}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-actions a{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-family:var(--sans);font-weight:600;font-size:1rem;line-height:1.15;text-decoration:none;transition:transform .15s,background .2s,box-shadow .2s}
+.hero-actions a:active{transform:scale(.98)}
+.hero-actions a:focus-visible{border-radius:999px}
+.btn-main{background:#3B2418;color:#F7F1E8;padding:14px 26px}
+.btn-main:hover{background:#4A2E1E}
+.btn-ghost{background:rgba(247,241,232,.82);border:1.5px solid #3B2418;color:#3B2418;padding:13px 24px}
+.btn-ghost:hover{background:#F7F1E8}
+.hero-trust{margin-top:24px;padding-top:14px;border-top:1px solid rgba(59,36,24,.18);font-size:.85rem;color:#3B2418;opacity:.88}
 </style>
 <style>
 /* combos */
@@ -187,6 +193,13 @@ footer a{color:var(--crema)}
 .dock .btn{padding:12px 16px;font-size:14.5px}
 </style>
 <style>
+@media (max-width:899px){
+  header.hero{display:block;min-height:auto}
+  header.hero img.hero-bg{position:relative;inset:auto;width:100%;height:clamp(240px,42vh,340px);object-fit:cover;object-position:86% center}
+  header.hero::after{display:none}
+  .hero-inner{padding:28px 20px 40px}
+  .hero-copy{max-width:100%}
+}
 @media (max-width:980px){
   .cwrap{grid-template-columns:minmax(0,1fr)}
   .sum{position:static}
@@ -194,10 +207,7 @@ footer a{color:var(--crema)}
 }
 @media (max-width:860px){
   section{padding-block:38px}
-  .hgrid,.about{grid-template-columns:minmax(0,1fr)}
-  .hgrid{gap:22px}
-  .hphoto{order:-1}
-  .hero{padding-block:20px 0}
+  .about{grid-template-columns:minmax(0,1fr)}
   .why{grid-template-columns:minmax(0,1fr)}
   .cg,.pick{grid-template-columns:minmax(0,1fr)}
   .pick{max-width:none}
@@ -210,10 +220,8 @@ footer a{color:var(--crema)}
 @media (max-width:560px){
   section{padding-block:36px}
   .kgrid{grid-template-columns:minmax(0,1fr)}
-  .hphoto img{aspect-ratio:4/3}
   .pcard .nm{font-size:16.5px}
   .wa2{font-size:12px;padding:8px 10px}
-  .trustbar{font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
@@ -236,22 +244,18 @@ footer a{color:var(--crema)}
 </nav>
 
 <header class="hero">
-  <div class="wrap">
-    <div class="hgrid">
-      <div>
-        <span class="kick">ALLERIA · Masa madre en Cabudare</span>
-        <h1>Pan de masa madre en Cabudare: <mark>liviano, sabroso</mark> y listo para toda tu semana</h1>
-        <p class="lede">Combos desde $6,50 o panes sueltos recién horneados en Las Mercedes. Rebanado, congelable y con envío gratis en grupo, urbanización o garita.</p>
-        <div class="row">
-          <a class="btn sol" href="#combos">Ver combos y panes</a>
-          <a class="btn line" href="https://wa.me/584122632864?text=Hola%20Alleria,%20quiero%20pedir%20pan%20en%20Cabudare" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-        </div>
+  <img class="hero-bg" src="/assets/cabudare/hero-cabudare.jpg" alt="Panes de masa madre Alleria sobre un mantel de lino: pan de molde integral rebanado, baguette con semillas, hogaza y focaccia" width="1376" height="768" fetchpriority="high" decoding="async">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">ALLERIA · MASA MADRE EN CABUDARE</span>
+      <h1>Pan de masa madre en Cabudare.<span style="display:block;font-style:italic;font-weight:500;color:#5A3A28;margin-top:6px;">Liviano, sabroso y listo para tu semana.</span></h1>
+      <p class="hero-sub">Combos desde $6,50 o panes sueltos horneados en Las Mercedes. Rebanado, congelable y con envío gratis en grupo.</p>
+      <div class="hero-actions">
+        <a class="btn-main" href="#combos">Ver combos y panes</a>
+        <a class="btn-ghost" href="https://wa.me/584122632864?text=Hola%20Alleria,%20quiero%20pedir%20pan%20en%20Cabudare" target="_blank" rel="noopener">Pedir por WhatsApp</a>
       </div>
-      <figure class="hphoto">
-        <img src="/assets/cabudare/hero-cabudare.jpg" alt="Panes de masa madre Alleria sobre una mesa de madera: pan de molde integral rebanado, baguette con semillas, hogaza y focaccia" width="1376" height="768" fetchpriority="high" decoding="async">
-      </figure>
+      <p class="hero-trust">Horneado en Cabudare · 1 día de anticipación · Retiro sin costo o envío gratis en grupo</p>
     </div>
-    <p class="trustbar">Horneado en Cabudare · 1 día de anticipación · Retiro sin costo o envío gratis en grupo</p>
   </div>
 </header>
 

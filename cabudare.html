@@ -4,15 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pan de masa madre · Cabudare | Alleria</title>
-<meta name="description" content="Pan de masa madre liviano y sabroso, horneado en Las Mercedes, Cabudare. Combos desde $6,50 o panes sueltos recién horneados: rebanado, congelable, retiro sin costo y envío gratis en grupo.">
+<meta name="description" content="Combos desde $6,50 y panes sueltos de masa madre en Las Mercedes. Envío gratis en grupo.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pan de masa madre en Cabudare | Alleria">
-<meta property="og:description" content="Liviano, sabroso y listo para toda tu semana. Combos desde $6,50, panes sueltos por encargo y envío gratis en grupo, urbanización o garita.">
-<meta property="og:image" content="https://alleria-website.vercel.app/assets/cabudare/hero-cabudare.jpg">
+<meta property="og:description" content="Combos desde $6,50 y panes sueltos de masa madre en Las Mercedes. Envío gratis en grupo.">
+<meta property="og:image" content="https://alleria-website.vercel.app/assets/cabudare/og-cabudare.jpg">
 <meta property="og:image:width" content="1376">
 <meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="Pan de masa madre en Cabudare listo para tu semana · Alleria">
 <meta property="og:url" content="https://alleria-website.vercel.app/cabudare">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pan de masa madre en Cabudare | Alleria">
+<meta name="twitter:description" content="Combos desde $6,50 y panes sueltos de masa madre en Las Mercedes. Envío gratis en grupo.">
+<meta name="twitter:image" content="https://alleria-website.vercel.app/assets/cabudare/og-cabudare.jpg">
+<meta name="twitter:image:alt" content="Pan de masa madre en Cabudare listo para tu semana · Alleria">
 <meta name="theme-color" content="#3B2416">
 <link rel="preload" href="/assets/anaquel/fonts/cormorant-garamond-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -120,6 +125,21 @@ header.hero h1{font-family:var(--serif);font-weight:700;color:#3B2418;font-size:
 .sum .btn{width:100%}
 .sum .btn.line{color:var(--crema)}
 .reset{all:unset;cursor:pointer;font-size:13px;text-decoration:underline;opacity:.8;align-self:flex-start}
+/* detalle de la bolsa unificada (combos + panes sueltos) */
+.sum .lines{display:flex;flex-direction:column;gap:10px}
+.sum .blk{background:rgba(251,247,240,.07);border:1px solid rgba(251,247,240,.16);border-radius:14px;padding:11px 12px}
+.sum .blk h4{margin:0 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--sol)}
+.sum .ln{display:flex;align-items:baseline;gap:7px;font-size:13.5px;line-height:1.35;padding:3px 0}
+.sum .ln .q{font-weight:700;flex:none;min-width:22px;font-variant-numeric:tabular-nums}
+.sum .ln .nm2{flex:1;min-width:0}
+.sum .ln .nm2 small{display:block;font-size:11px;opacity:.68;margin-top:1px}
+.sum .ln .v{flex:none;font-variant-numeric:tabular-nums}
+.sum .empty{margin:0;font-size:13.5px;line-height:1.45;color:rgba(251,247,240,.74)}
+.sum .modes{display:flex;flex-wrap:wrap;gap:8px}
+.sum .mode{all:unset;cursor:pointer;flex:1;min-width:132px;padding:9px 12px;border-radius:999px;border:1px solid rgba(251,247,240,.38);font-size:12.5px;font-weight:700;line-height:1.2;text-align:center}
+.sum .mode.on{background:var(--sol);border-color:var(--sol);color:var(--tinta)}
+.sum .mode:focus-visible{outline:3px solid var(--cielo3)}
+.is-off{display:none!important}
 .note{margin-top:16px;font-size:13.5px;color:var(--tinta2)}
 </style>
 <style>
@@ -132,10 +152,27 @@ header.hero h1{font-family:var(--serif);font-weight:700;color:#3B2418;font-size:
 .pcard:hover .im img{transform:scale(1.04)}
 .pcard .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
 .pcard .nm{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.12}
-.wa2{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:auto;padding:9px 12px;border-radius:999px;background:var(--tinta);color:var(--crema);font-weight:700;font-size:13px;text-decoration:none;transition:background .2s,color .2s}
-.wa2 svg{width:15px;height:15px;flex:none}
-.wa2:hover,.wa2:focus-visible{background:#25D366;color:#0B2E17}
+/* panes sueltos: grilla abierta, controles − / + conectados a la misma bolsa */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pcard{background:var(--blanco);border:1px solid var(--linea);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 18px 34px -28px rgba(59,36,22,.8)}
+.pcard .im{aspect-ratio:1200/896;background:#EFE6DA;overflow:hidden}
+.pcard .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.pcard:hover .im img{transform:scale(1.04)}
+.pcard .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard .nm{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.12}
+.pcard .cq{font-size:12px;line-height:1.3;color:var(--tinta2)}
+.pstp{display:flex;align-items:center;gap:6px;margin-top:auto}
+.pstp button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;background:var(--tinta);color:var(--crema);display:grid;place-items:center;font-size:19px;font-weight:700;line-height:1;flex:none}
+.pstp button:focus-visible{outline:3px solid var(--cielo3)}
+.pstp button:hover{background:var(--tinta2)}
+.pstp output{flex:1;text-align:center;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
 .pnote{margin-top:16px;font-size:13.5px;color:var(--tinta2);max-width:80ch}
+
+/* aviso breve al sumar a la bolsa */
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);z-index:70;background:var(--tinta);color:var(--crema);font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 16px 30px -14px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 28px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:861px){.toast{bottom:28px}}
 </style>
 <style>
 /* beneficios */
@@ -221,7 +258,7 @@ footer a{color:var(--crema)}
   section{padding-block:36px}
   .kgrid{grid-template-columns:minmax(0,1fr)}
   .pcard .nm{font-size:16.5px}
-  .wa2{font-size:12px;padding:8px 10px}
+  .pstp button{width:40px;height:40px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
@@ -269,9 +306,14 @@ footer a{color:var(--crema)}
     <div class="cwrap">
       <div class="kgrid rv" id="kgrid"></div>
       <aside class="sum" aria-live="polite">
-        <div class="r"><span>Combos</span><b class="num" id="tU">0</b></div>
-        <div class="r big"><span>Total del pedido</span><b class="money" id="tC">$0,00</b></div>
-        <div class="free2"><b id="tFree">Envío por confirmar</b><span id="tFreeMsg">Con 5 combos o más en una misma zona, el envío va por nuestra cuenta.</span></div>
+        <div class="r"><span>Piezas en tu pedido</span><b class="num" id="tU">0</b></div>
+        <div class="lines" id="lines"><p class="empty">Aún sin piezas. Suma combos o panes sueltos y los ves aquí.</p></div>
+        <div class="r big" id="totRow"><span>Subtotal combos</span><b class="money" id="tC">$0,00</b></div>
+        <div class="modes" id="modes" role="group" aria-label="Tipo de pedido">
+          <button type="button" class="mode" data-mode="famiglia" aria-pressed="false">Casa / Urbanización (FAMIGLIA)</button>
+          <button type="button" class="mode" data-mode="insieme" aria-pressed="false">Grupo (INSIEME)</button>
+        </div>
+        <div class="free2"><b id="tFree">Retiro o envío</b><span id="tFreeMsg">Retiro sin costo en Las Mercedes · Envío gratis juntando 5 o más piezas en grupo, urbanización o garita.</span></div>
         <a class="btn wa" id="sendWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Enviar pedido por WhatsApp</a>
         <a class="btn line" id="sendMail">Enviar por correo</a>
         <button class="reset" type="button" id="reset">Volver a cero</button>
@@ -286,10 +328,10 @@ footer a{color:var(--crema)}
     <div class="head rv">
       <span class="kick">Panes sueltos</span>
       <h2>Panes sueltos, listos por encargo</h2>
-      <p class="lede">Los que más salen de nuestro horno. Toca <b>+ Pedir por WhatsApp</b> y lo sumamos a tu pedido con precio confirmado en el chat.</p>
+      <p class="lede">Los que más salen de nuestro horno. Suma con <b>+</b> y <b>−</b> y se van a la misma bolsa que tus combos: el precio se confirma al instante en el chat.</p>
     </div>
     <div id="pgrid" class="pgrid rv"></div>
-    <p class="pnote">Panes sueltos por encargo con 1 día de anticipación. Confirmamos disponibilidad y precio al instante en el chat.</p>
+    <p class="pnote">Panes sueltos por encargo con 1 día de anticipación. Confirmamos disponibilidad y precio al instante en el chat; el envío gratis aplica juntando 5 o más piezas.</p>
   </div>
 </section>
 
@@ -359,7 +401,9 @@ footer a{color:var(--crema)}
   </div>
 </footer>
 
-<div class="dock" id="dock"><div class="t"><b class="money" id="dT">$0,00</b><small id="dS">0 combos</small></div><a class="btn wa" id="dWa" target="_blank" rel="noopener">Enviar pedido</a></div>
+<div class="dock" id="dock"><div class="t"><b class="money" id="dT">$0,00</b><small id="dS">0 piezas</small></div><a class="btn wa" id="dWa" target="_blank" rel="noopener">Enviar pedido</a></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -377,8 +421,25 @@ const K=[
   {id:"hogar",nm:"Combo 3 · Hogar Cabudare",ds:"1 Pan de Sándwich Grande (blanco o integral, rebanado) + 1 Hogaza a elección o Ciabatta de Aceitunas + 1 Pan Campesino.",nt:"Variedad resuelta para la semana en casa.",p:12.00,img:"/assets/cabudare/combo-3-hogar-cabudare.jpg"},
   {id:"mesa",nm:"Combo 4 · Mesa Completa",ds:"1 Pan de Sándwich Integral Grande (rebanado) + 1 Hogaza de sabor + 1 Focaccia (16×13 cm) + 1 Rol de Canela o Manzana.",nt:"Salado, pan diario y toque dulce en un solo pedido.",p:15.00,img:"/assets/cabudare/combo-4-mesa-completa.jpg"}
 ];
+/* Panes sueltos: entran a la misma bolsa que los combos. Sin precios inventados: se confirman en el chat. */
+const PN=[
+  {id:"campesino",nm:"Pan Campesino",img:"/assets/anaquel/cat/campesino.jpg"},
+  {id:"campesino-int",nm:"Pan Campesino Integral",img:"/assets/anaquel/cat/campesino-int.jpg"},
+  {id:"sand-blanco",nm:"Pan de Sándwich Blanco (rebanado)",img:"/assets/anaquel/cat/sand-blanco.jpg"},
+  {id:"sand-int",nm:"Pan de Sándwich Integral (rebanado)",img:"/assets/anaquel/cat/sand-int.jpg"},
+  {id:"focaccia",nm:"Focaccia (16×13 cm)",img:"/assets/anaquel/cat/focaccia.jpg"},
+  {id:"ciabatta",nm:"Ciabatta",img:"/assets/anaquel/cat/ciabatta.jpg"},
+  {id:"mini-pack",nm:"Pack de 3 Mini Hogazas",img:"/assets/cabudare/mini-pack-3.jpg"},
+  {id:"panjamon",nm:"Pan de Jamón (temporada)",img:"/assets/anaquel/cat/panjamon.jpg"}
+];
 const Q={};K.forEach(k=>Q[k.id]=0);
-try{const s=JSON.parse(localStorage.getItem("alleria_cabudare")||"null");if(s)K.forEach(k=>{if(Number.isInteger(s[k.id])&&s[k.id]>=0&&s[k.id]<50)Q[k.id]=s[k.id]})}catch(e){}
+const P={};PN.forEach(p=>P[p.id]=0);
+let MODE="";
+/* Migración sin romper: el guardado anterior traía solo combos en la raíz del objeto. */
+try{const s=JSON.parse(localStorage.getItem("alleria_cabudare")||"null");
+  if(s){K.forEach(k=>{if(Number.isInteger(s[k.id])&&s[k.id]>=0&&s[k.id]<50)Q[k.id]=s[k.id]});
+    if(s.p&&typeof s.p==="object")PN.forEach(p=>{const v=s.p[p.id];if(Number.isInteger(v)&&v>=0&&v<50)P[p.id]=v});
+    if(s.m==="famiglia"||s.m==="insieme")MODE=s.m}}catch(e){}
 
 /* combos */
 const kgrid=$("kgrid");
@@ -388,37 +449,46 @@ K.forEach(k=>{const a=document.createElement("article");a.className="kcard";
   <span class="pr"><b class="money">${f2(k.p)}</b><small>por combo</small></span>
   <div class="stp"><button type="button" data-m="${k.id}" aria-label="Quitar un ${esc(k.nm)}">−</button><output id="q-${k.id}">0</output><button type="button" data-p="${k.id}" aria-label="Agregar un ${esc(k.nm)}">+</button></div></div>`;
   kgrid.appendChild(a)});
-function totals(){let u=0,c=0;K.forEach(k=>{const q=Q[k.id];u+=q;c+=q*k.p});return{u,c}}
-function msg(){const ls=K.filter(k=>Q[k.id]>0).map(k=>`• ${Q[k.id]} × ${k.nm} = ${f2(Q[k.id]*k.p)}`);const t=totals();
-  return "Hola Alleria. Quiero hacer un pedido a la panificadora de Cabudare.\nNombre: \nRetiro en planta / Envío: \n\n"+(ls.length?ls.join("\n"):"(todavía sin combos: quiero que me aconsejen)")+"\n\nTotal: "+f2(t.c)+"\nPanes sueltos que quiero sumar: \n¿Cuándo está listo?"}
+function totals(){let uc=0,up=0,c=0;K.forEach(k=>{uc+=Q[k.id];c+=Q[k.id]*k.p});PN.forEach(p=>up+=P[p.id]);return{uc,up,u:uc+up,c}}
+function msg(){const t=totals(),cb=K.filter(k=>Q[k.id]>0),pb=PN.filter(p=>P[p.id]>0);
+  const head="Hola Alleria, quiero hacer un pedido en Cabudare"+(MODE==="famiglia"?" · FAMIGLIA":MODE==="insieme"?" · INSIEME":"")+":";
+  let out=head+"\n";
+  if(cb.length)out+="\n*Combos:*\n"+cb.map(k=>`• ${Q[k.id]}x ${k.nm} (${f2(Q[k.id]*k.p)})`).join("\n")+"\n";
+  if(pb.length)out+="\n*Panes sueltos:*\n"+pb.map(p=>`• ${P[p.id]}x ${p.nm}`).join("\n")+"\n";
+  if(!cb.length&&!pb.length)out+="\n(todavía sin piezas: quiero que me aconsejen)\n";
+  return out+"\nSubtotal combos: "+f2(t.c)+" (+ panes sueltos por confirmar en el chat)"}
+function renderLines(){const cb=K.filter(k=>Q[k.id]>0),pb=PN.filter(p=>P[p.id]>0);
+  $("lines").innerHTML=(cb.length?'<div class="blk"><h4>Combos</h4>'+cb.map(k=>`<div class="ln"><span class="q">${Q[k.id]}×</span><span class="nm2">${esc(k.nm)}</span><b class="v">${f2(Q[k.id]*k.p)}</b></div>`).join("")+"</div>":"")
+   +(pb.length?'<div class="blk"><h4>Panes sueltos</h4>'+pb.map(p=>`<div class="ln"><span class="q">${P[p.id]}×</span><span class="nm2">${esc(p.nm)}<small>Precio por confirmar en el chat</small></span><b class="v">—</b></div>`).join("")+"</div>":"")
+   +(cb.length||pb.length?"":'<p class="empty">Aún sin piezas. Suma combos o panes sueltos y los ves aquí.</p>');
+  $("totRow").classList.toggle("is-off",!cb.length)}
 function calc(){const t=totals();
   K.forEach(k=>{const o=$("q-"+k.id);if(o)o.textContent=Q[k.id]});
+  PN.forEach(p=>{const o=$("pq-"+p.id);if(o)o.textContent=P[p.id]});
   $("tU").textContent=t.u;$("tC").textContent=f2(t.c);
-  const free=t.u>=5;
-  $("tFree").textContent=free?"Envío gratis":"Envío por confirmar";
-  $("tFreeMsg").textContent=free?"Son "+t.u+" combos: si van a una misma zona de Cabudare, el envío va por nuestra cuenta.":"Con 5 combos o más en una misma zona, el envío va por nuestra cuenta. Te faltan "+(5-t.u)+".";
+  $("tFree").textContent=t.u>=5?"Envío gratis":"Retiro o envío";
+  document.querySelectorAll("#modes .mode").forEach(b=>{const on=b.dataset.mode===MODE;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+  renderLines();
   const m=msg();$("sendWa").href=wa(m);$("dWa").href=wa(m);$("ctaCierre").href=wa(m);
   $("sendMail").href="mailto:"+MAIL+"?subject="+encodeURIComponent("Pedido Cabudare")+"&body="+encodeURIComponent(m);
-  $("dT").textContent=f2(t.c);$("dS").textContent=t.u+(t.u===1?" combo":" combos");
-  try{localStorage.setItem("alleria_cabudare",JSON.stringify(Q))}catch(e){}}
-kgrid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.m||b.dataset.p;Q[id]=b.dataset.p?Math.min(49,Q[id]+1):Math.max(0,Q[id]-1);calc()});
-$("reset").addEventListener("click",()=>{K.forEach(k=>Q[k.id]=0);calc()});
-calc();
+  $("dT").textContent=f2(t.c);$("dS").textContent=t.u+(t.u===1?" pieza":" piezas");
+  const pay={};K.forEach(k=>pay[k.id]=Q[k.id]);pay.p=P;pay.m=MODE;
+  try{localStorage.setItem("alleria_cabudare",JSON.stringify(pay))}catch(e){}}
 
-/* panes sueltos: grilla abierta, cada tarjeta abre WhatsApp con el nombre del pan */
-const PN=[
-  {nm:"Pan Campesino",img:"/assets/anaquel/cat/campesino.jpg"},
-  {nm:"Pan Campesino Integral",img:"/assets/anaquel/cat/campesino-int.jpg"},
-  {nm:"Pan de Sándwich Blanco (rebanado)",img:"/assets/anaquel/cat/sand-blanco.jpg"},
-  {nm:"Pan de Sándwich Integral (rebanado)",img:"/assets/anaquel/cat/sand-int.jpg"},
-  {nm:"Focaccia (16×13 cm)",img:"/assets/anaquel/cat/focaccia.jpg"},
-  {nm:"Ciabatta",img:"/assets/anaquel/cat/ciabatta.jpg"},
-  {nm:"Pack de 3 Mini Hogazas",img:"/assets/cabudare/mini-pack-3.jpg"},
-  {nm:"Pan de Jamón (temporada)",img:"/assets/anaquel/cat/panjamon.jpg"}
-];
-$("pgrid").innerHTML=PN.map(p=>`<article class="pcard"><div class="im"><img src="${p.img}" alt="${esc(p.nm)}" width="1200" height="896" loading="lazy"></div>
-  <div class="bd"><h3 class="nm">${esc(p.nm)}</h3>
-  <a class="wa2" href="${esc(wa("Hola Alleria, quiero pedir pan en Cabudare: "+p.nm+". ¿Hay disponible esta semana?"))}" target="_blank" rel="noopener">${WAI}+ Pedir por WhatsApp</a></div></article>`).join("");
+/* panes sueltos: misma bolsa, control − / + por tarjeta */
+const pgrid=$("pgrid");
+pgrid.innerHTML=PN.map(p=>`<article class="pcard"><div class="im"><img src="${p.img}" alt="${esc(p.nm)}" width="1200" height="896" loading="lazy"></div>
+  <div class="bd"><h3 class="nm">${esc(p.nm)}</h3><small class="cq">Precio por confirmar en el chat</small>
+  <div class="pstp"><button type="button" data-pm="${p.id}" aria-label="Quitar un ${esc(p.nm)}">−</button><output id="pq-${p.id}">0</output><button type="button" data-pp="${p.id}" aria-label="Agregar un ${esc(p.nm)}">+</button></div></div></article>`).join("");
+
+/* aviso breve al sumar, sin sacar al usuario de la página */
+let tTimer;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(tTimer);tTimer=setTimeout(()=>el.classList.remove("show"),1600)}
+
+kgrid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.m||b.dataset.p;Q[id]=b.dataset.p?Math.min(49,Q[id]+1):Math.max(0,Q[id]-1);if(b.dataset.p)toast("Agregado a tu pedido");calc()});
+pgrid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.pm||b.dataset.pp;P[id]=b.dataset.pp?Math.min(49,P[id]+1):Math.max(0,P[id]-1);if(b.dataset.pp)toast("Agregado a tu pedido");calc()});
+$("modes").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;MODE=MODE===b.dataset.mode?"":b.dataset.mode;calc()});
+$("reset").addEventListener("click",()=>{K.forEach(k=>Q[k.id]=0);PN.forEach(p=>P[p.id]=0);MODE="";calc()});
+calc();
 
 /* animaciones de entrada */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
